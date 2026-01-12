@@ -1,23 +1,46 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import TodoForm from "./components/TodoForm";
+import TodoList from "./components/TodoList";
+import "./App.css";
 
 function App() {
+  const [tasks, setTasks] = useState([]);
+
+  function addTask(text) {
+    const newTask = {
+      id: Date.now(),
+      text: text,
+      done: false,
+    };
+
+    setTasks([...tasks, newTask]);
+  }
+
+  function deleteTask(id) {
+    setTasks(tasks.filter((task) => task.id !== id));
+  }
+
+  function toggleTask(id) {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id
+          ? { ...task, done: !task.done }
+          : task
+      )
+    );
+  }
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h2>Мои задачи</h2>
+
+      <TodoForm onAdd={addTask} />
+
+      <TodoList
+        tasks={tasks}
+        onDelete={deleteTask}
+        onToggle={toggleTask}
+      />
     </div>
   );
 }
